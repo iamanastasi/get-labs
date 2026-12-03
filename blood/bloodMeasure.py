@@ -1,7 +1,7 @@
 # python3 bloodMeasure.py "40 mmHg" 10
 import sys
 import time
-from mcp3021_driver import MCP3021 as driver
+import mcp3021_driver as driver
 import numpy as np
 
 name = sys.argv[1]               # имя файла без .txt
@@ -10,12 +10,12 @@ duration = float(sys.argv[2])    # секунд
 samples = []
 
 # создать объект АЦП
-i2c = driver.MCP3021(dynamic_range=5.16)
+i2c = driver.MCP3021(dynamic_range=5)
 
 try:
     start = time.time()
     while time.time() - start < duration:
-        samples.append(i2c.read_adc())
+        samples.append(i2c.get_number())
     finish = time.time()
 finally:
     # освободить шину
@@ -30,6 +30,8 @@ def save(samples, start, finish, filename):
         outfile.write("- Blood Lab\n")
         outfile.write("- Date: {}\n".format(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(start))))
         outfile.write("- Duration: {:.2f} s\n\n".format(finish - start))
+        outfile.write(" -Число отсчетов {}\n".format(len(samples)))
+        outfile.write(" частота{}\n".format(freq))
         np.savetxt(outfile, np.array(samples), fmt="%d")
 
 def read(filename):

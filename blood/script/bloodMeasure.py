@@ -23,7 +23,7 @@ finally:
 
 
 freq = len(samples) / (finish - start)
-print("Отсчётов: %d, частота %.0f Гц" % (len(samples), freq))
+print("Отсчётов: %d, частота   Гц" % (len(samples), freq))
 
 def save(samples, start, finish, filename):
     with open(filename, "w") as outfile:
